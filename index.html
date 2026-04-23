@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Boss(Dad) ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+body{
+  background:#111;
+  color:#fff;
+  text-align:center;
+}
+
+/* Pages */
+.page{display:none;padding:25px;}
+.active{display:block;}
+
+/* BIG TEXT */
+.big{
+  font-size:3rem;
+  font-weight:bold;
+}
+
+/* Buttons */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  margin-top:20px;
+  background:#fff;
+  color:#111;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* INPUT */
+input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+}
+
+/* ================= CAKE ================= */
+.cake{
+  position:relative;
+  margin:70px auto;
+  width:240px;
+  height:160px;
+  cursor:pointer;
+}
+
+.layer{
+  position:absolute;
+  width:100%;
+  height:50px;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 5px #ccc;
+}
+
+.layer1{bottom:0;}
+.layer2{bottom:50px;}
+.layer3{bottom:100px;}
+
+.candle{
+  position:absolute;
+  width:12px;
+  height:50px;
+  background:#fff;
+  top:-50px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.flame{
+  width:14px;
+  height:24px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-24px;
+  animation:flicker .3s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(1);}
+  to{transform:scale(1.3);}
+}
+
+/* CUT EFFECT */
+.cut .layer1{transform:rotate(-10deg) translateX(-30px);opacity:0;}
+.cut .layer2{transform:rotate(10deg) translateX(30px);opacity:0;}
+.cut .layer3{transform:scale(0);opacity:0;}
+.cut .candle{opacity:0;}
+
+/* FINAL BG */
+.bg{
+  background:url('bg.jpg') center/cover no-repeat;
+  height:100vh;
+}
+
+/* CARD */
+.card{
+  width:260px;
+  height:160px;
+  background:#fff;
+  color:#000;
+  margin:40px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* FINAL PAGE */
+.final{
+  background:#000;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CUTE PAGE */
+.cute{
+  background:linear-gradient(135deg,#ffe6f0,#e6f7ff);
+  color:#333;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  width:80%;
+  max-width:320px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" src="song.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1 class="big">🎉 HAPPY BIRTHDAY PAPAAA 🎂</h1>
+  <button onclick="next(2)">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1 class="big">WELCOME ❤️</h1>
+  <h2>Enter Name</h2>
+  <input id="name"><br>
+  <button onclick="login()">Login</button>
+  <p id="msg"></p>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h1 class="big">🎁 Surprise For You</h1>
+  <p>
+    Papa ❤️ Thank you for everything.<br>
+    You are my strength and my hero.<br>
+    I love you 💖
+  </p>
+  <button onclick="next(4)">Open</button>
+</div>
+
+<!-- PAGE 4 CAKE -->
+<div class="page" id="p4">
+  <h2>🎂 Tap Cake to Cut</h2>
+
+  <div class="cake" id="cake" onclick="cutCake()">
+    <div class="layer layer1"></div>
+    <div class="layer layer2"></div>
+    <div class="layer layer3"></div>
+
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+
+  <h2 id="cutmsg"></h2>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page bg" id="p5">
+  <h1 class="big">🎉 Happy Birthday Papa 🎉</h1>
+  <h2>My Hero ❤️ I Love You</h2>
+
+  <button onclick="next(6)">Open Card 🎁</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+  <div class="card" onclick="openCard()">
+    Click to Open Card
+  </div>
+
+  <p id="cardMsg"></p>
+
+  <button onclick="next(7)">Final ❤️</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page final" id="p7">
+  <h1 class="big">❤️ THANK YOU PAPA ❤️</h1>
+  <h2>You are my everything 💖</h2>
+
+  <button onclick="next(8)">Last Page 🌸</button>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page cute" id="p8">
+  <div class="box">
+    <h2>💖 One Last Thing Papa</h2>
+    <p>
+      You are my hero,<br>
+      my strength,<br>
+      my world ❤️<br><br>
+      I will always love you 💖
+    </p>
+    <h3>✨ Forever Grateful ✨</h3>
+  </div>
+</div>
+
+<script>
+
+function next(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.getElementById('p'+p).classList.add('active');
+
+  if(p==5) document.getElementById("song").play();
+}
+
+/* LOGIN */
+function login(){
+  let n=document.getElementById("name").value.toLowerCase();
+  if(n==="dilbagh"){
+    document.getElementById("msg").innerText="Login Successful 😎";
+    setTimeout(()=>next(3),1000);
+  } else {
+    document.getElementById("msg").innerText="Wrong Name ❌";
+  }
+}
+
+/* CAKE CUT */
+function cutCake(){
+  let cake=document.getElementById("cake");
+  cake.classList.add("cut");
+
+  document.getElementById("flame").style.display="none";
+
+  document.getElementById("cutmsg").innerText="🎉 Cake Cut! Happy Birthday Papa ❤️";
+
+  setTimeout(()=>next(5),2000);
+}
+
+/* CARD */
+function openCard(){
+  document.getElementById("cardMsg").innerText=
+  "Papa ❤️\nYou are my hero forever.\nI love you so much 💖";
+}
+
+</script>
+
+</body>
+</html>
